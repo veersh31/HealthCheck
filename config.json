@@ -1,0 +1,37 @@
+{
+  "api": {
+    "host": "0.0.0.0",
+    "port": 5001,
+    "debug": true,
+    "max_text_length": 5000,
+    "rate_limit": {
+      "requests": 100,
+      "window_seconds": 60
+    },
+    "cache": {
+      "size": 1000,
+      "ttl_seconds": 3600
+    }
+  },
+  "model": {
+    "path": "models/comprehensive_misinfo_model.pkl",
+    "tfidf_path": "models/comprehensive_tfidf_vectorizer.pkl",
+    "count_path": "models/comprehensive_count_vectorizer.pkl",
+    "ensemble_weights": [0.35, 0.65]
+  },
+  "extension": {
+    "cache_size": 200,
+    "cache_expiry_ms": 3600000,
+    "retry_attempts": 3,
+    "retry_delay_ms": 1000,
+    "confidence_threshold": 0.67,
+    "debounce_delay_ms": 300
+  },
+  "training": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "max_features_tfidf": 5000,
+    "max_features_count": 100
+  }
+}
